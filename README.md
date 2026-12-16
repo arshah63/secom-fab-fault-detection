@@ -15,7 +15,8 @@ July–Oct 2008).
 ## Run it
 **Colab:** upload `SECOM_Fault_Detection_Phase1.ipynb` or `SECOM_Fault_Detection_Phase2.ipynb` to
 colab.research.google.com, then Runtime > Run all. Each asks you to upload `secom.data` and `secom_labels.data`
-(Phase 2 clones this repo for its code and takes ~10 min).
+(Phases 2 and 3 clone this repo for their code; ~10 and ~7 min). Phase 3 and SPC share
+`SECOM_Fault_Detection_Phase3_SPC.ipynb`.
 
 **Terminal:**
 ```bash
@@ -25,6 +26,8 @@ pip install -r requirements.txt
 cd src
 python train_baselines.py --data ../data --out ../results            # Phase 1 (~1 min)
 python phase2.py --data ../data --out ../results/phase2 --trials 40  # Phase 2 (~9 min)
+python phase3.py --data ../data --out ../results/phase3 --trials 40  # Phase 3 (~6 min; --trials 0 skips the null rerun)
+python spc.py    --data ../data --out ../results/spc                 # SPC charts (~10 s)
 ```
 
 ## Phase 1 results (real data, Dec 2026)
@@ -72,16 +75,44 @@ Takeaways
 
 Figures: `results/phase2/phase2_cv.png`, `results/phase2/phase2_test_ci.png`; all numbers in `results/phase2/phase2_results.json`.
 
+## Phase 3 results: why the gain did not carry forward
+| Question | Result |
+|---|---|
+| Did the process shift? (no labels) | Yes, strongly: 171 of 271 sensors differ between periods (KS, Bonferroni); 122 with PSI > 0.25; a model tells the periods apart with ROC-AUC 0.996 (adversarial validation) |
+| Are the model's sensors the shifted ones? | 11 of its top 15 (SHAP) shifted, vs 63% of all sensors: drift is broad, not specific to the model's sensors |
+| Is the model just learning time? (fail rate ~20% → ~3%) | Timestamp alone: ROC-AUC 0.70 over the pooled training period, but **0.53 on Phase 2's CV folds**. Labels shuffled within each week (keeps the trend) let tuning reach only 0.55–0.62, below the real 0.752. So the in-period signal is real, not time |
+| ...but single sensors? | Partly time proxies: s129 0.60 overall → 0.51 within weeks; s059 0.76 → 0.65 (keeps real signal) |
+| Does retraining on newer runs help? (4 test blocks) | No: expanding window 0.621 [0.500, 0.728], static 0.606, last-500-runs window 0.483. With ~6 fails per block there is little new to learn from |
+| Label-free PCA monitor (T² / SPE), fit on passes | Honest held-out check: fit on early training passes, it flags 89% of later normal runs, and SPE ROC-AUC is 0.49 (test 0.57). The 0.81 in-sample number is optimistic and not used |
+
+Takeaways
+- The process moved a lot, and in many sensors at once. A monitor or model frozen on one period goes stale within weeks.
+- The run-level fail signal that exists in Jul–Sep is real but weak, and it did not hold in Oct; retraining did not recover it.
+- Honest limits: KS p-values assume independent runs (they are not), and walk-forward blocks have only ~6 fails each.
+
+## SPC: classic control charts (`src/spc.py`, `results/spc/`)
+| Chart | Result |
+|---|---|
+| p-chart, daily fail fraction (p̄ = 0.070 from training period) | 3 of 78 days above UCL: Jul 29, Aug 10, Aug 17 (all in the high-fail early period) |
+| Individuals charts + Western Electric rules, Phase I limits from training passes | Long-term/short-term sigma ratio 1.1–3.0 (s129: 3.0). With textbook MR-bar sigma, 3σ limits flag up to 25% of normal training runs (s129), so limits use long-term sigma |
+| EWMA (λ=0.2) and CUSUM (k=0.5σ, h=5σ, reset after signal) | Catch s129's step change on Sep 19–20, a week before the test period starts |
+| Do single-sensor alarms predict fails? | No: on the test period, fail rates are about the same in alarmed vs non-alarmed runs (e.g. s033 EWMA 5.6% vs 5.5%) |
+| Process capability (Cpk/Ppk) | Not computed: sensors are anonymized and have no specification limits |
+
+Takeaway: classic SPC detects **when the process moved** (s129 step, early high-fail days), but single-sensor
+alarms do not tell good runs from bad ones here. Fails depend on combinations of sensors, which is why the
+multivariate and ML views are needed.
+
 ## Roadmap (about 4–5 weeks)
 | Phase | Focus | Status |
 |---|---|---|
 | 1 | Time-ordered split, leakage-safe cleaning pipeline, 3 class-weighted baselines (L1 logistic, random forest, LightGBM), threshold chosen on train only | Done |
 | 2 | Tuning with time-series CV (Optuna), class weights vs SMOTE, feature selection (how few sensors are enough?), null check on shuffled labels, bootstrap CIs | Done |
-| 3 | Process view: SHAP top sensors and their trends, PCA + Hotelling T² / SPE multivariate control chart (unsupervised), drift between train and test periods | To do |
+| 3 | SHAP top sensors and trends; drift (KS, PSI, adversarial); time-confound checks; walk-forward retraining; PCA + Hotelling T² / SPE; SPC (p-chart, individuals + Western Electric, EWMA, CUSUM) | Done |
 | 4 | Cost-based threshold (missed fail vs false alarm), Streamlit dashboard, 2-page write-up | To do |
 
 ## Author and disclosure
-Ansh Shah (M.S. NanoEngineering, UC San Diego). The Phase 1 and Phase 2 code was developed with help from
+Ansh Shah (M.S. NanoEngineering, UC San Diego). The Phase 1–3 code was developed with help from
 Claude (Anthropic) under my direction; I ran, reviewed and am extending it.
 
 ## Data and credits

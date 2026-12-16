@@ -1,0 +1,909 @@
+{
+  "p_chart": {
+    "days": 78,
+    "pbar_training_period": 0.0702,
+    "days_above_ucl": [
+      "2008-07-29",
+      "2008-08-10",
+      "2008-08-17"
+    ],
+    "days_below_lcl": 0,
+    "note": "Days with fewer than 3 runs are dropped; limits vary with daily run count."
+  },
+  "sensors": {
+    "s059": {
+      "center": 3.7063,
+      "sigma_short_term_MRbar": 5.5174,
+      "sigma_long_term_SD": 8.8023,
+      "long_to_short_ratio": 1.6,
+      "phase1_points": 1009,
+      "short_term": {
+        "cusum_signals": 123,
+        "cusum_signal_dates_first10": [
+          "2008-07-19 14:43:00",
+          "2008-07-19 19:45:00",
+          "2008-07-19 21:35:00",
+          "2008-07-19 22:52:00",
+          "2008-07-22 00:03:00",
+          "2008-07-27 16:49:00",
+          "2008-07-27 22:28:00",
+          "2008-07-28 06:45:00",
+          "2008-07-29 15:41:00",
+          "2008-07-29 17:05:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.105,
+          "alarm_rate_test_passes": 0.002,
+          "train": {
+            "fail_rate_alarmed": 0.137,
+            "fail_rate_not_alarmed": 0.063,
+            "fails_alarmed": "17/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.404,
+          "alarm_rate_test_passes": 0.494,
+          "train": {
+            "fail_rate_alarmed": 0.078,
+            "fail_rate_not_alarmed": 0.066,
+            "fails_alarmed": "35/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.043,
+            "fail_rate_not_alarmed": 0.066,
+            "fails_alarmed": "10/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.241,
+          "alarm_rate_test_passes": 0.2,
+          "train": {
+            "fail_rate_alarmed": 0.106,
+            "fail_rate_not_alarmed": 0.06,
+            "fails_alarmed": "29/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.063,
+            "fail_rate_not_alarmed": 0.053,
+            "fails_alarmed": "6/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.083,
+          "alarm_rate_test_passes": 0.058,
+          "train": {
+            "fail_rate_alarmed": 0.105,
+            "fail_rate_not_alarmed": 0.068,
+            "fails_alarmed": "10/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.071,
+            "fail_rate_not_alarmed": 0.054,
+            "fails_alarmed": "2/26"
+          }
+        }
+      },
+      "long_term": {
+        "cusum_signals": 42,
+        "cusum_signal_dates_first10": [
+          "2008-07-19 19:45:00",
+          "2008-07-19 21:57:00",
+          "2008-07-22 00:03:00",
+          "2008-07-27 22:28:00",
+          "2008-07-28 15:11:00",
+          "2008-07-29 15:49:00",
+          "2008-07-29 21:07:00",
+          "2008-07-31 20:18:00",
+          "2008-08-01 12:29:00",
+          "2008-08-03 13:09:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.004,
+          "alarm_rate_test_passes": 0.0,
+          "train": {
+            "fail_rate_alarmed": 0.2,
+            "fail_rate_not_alarmed": 0.071,
+            "fails_alarmed": "1/78"
+          },
+          "test": {
+            "fail_rate_alarmed": null,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.317,
+          "alarm_rate_test_passes": 0.454,
+          "train": {
+            "fail_rate_alarmed": 0.061,
+            "fail_rate_not_alarmed": 0.076,
+            "fails_alarmed": "21/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.038,
+            "fail_rate_not_alarmed": 0.069,
+            "fails_alarmed": "8/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.125,
+          "alarm_rate_test_passes": 0.0,
+          "train": {
+            "fail_rate_alarmed": 0.118,
+            "fail_rate_not_alarmed": 0.064,
+            "fails_alarmed": "17/78"
+          },
+          "test": {
+            "fail_rate_alarmed": null,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.03,
+          "alarm_rate_test_passes": 0.009,
+          "train": {
+            "fail_rate_alarmed": 0.184,
+            "fail_rate_not_alarmed": 0.067,
+            "fails_alarmed": "7/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        }
+      }
+    },
+    "s247": {
+      "center": 0.0291,
+      "sigma_short_term_MRbar": 0.0117,
+      "sigma_long_term_SD": 0.0143,
+      "long_to_short_ratio": 1.23,
+      "phase1_points": 577,
+      "short_term": {
+        "cusum_signals": 138,
+        "cusum_signal_dates_first10": [
+          "2008-07-19 13:17:00",
+          "2008-07-19 22:52:00",
+          "2008-07-21 11:53:00",
+          "2008-07-25 15:23:00",
+          "2008-07-27 22:28:00",
+          "2008-07-28 03:31:00",
+          "2008-07-29 08:23:00",
+          "2008-07-29 11:47:00",
+          "2008-07-29 15:49:00",
+          "2008-07-29 23:14:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.129,
+          "alarm_rate_test_passes": 0.009,
+          "train": {
+            "fail_rate_alarmed": 0.166,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "26/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.208,
+          "alarm_rate_test_passes": 0.013,
+          "train": {
+            "fail_rate_alarmed": 0.152,
+            "fail_rate_not_alarmed": 0.047,
+            "fails_alarmed": "38/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.337,
+          "alarm_rate_test_passes": 0.011,
+          "train": {
+            "fail_rate_alarmed": 0.134,
+            "fail_rate_not_alarmed": 0.036,
+            "fails_alarmed": "53/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.113,
+          "alarm_rate_test_passes": 0.007,
+          "train": {
+            "fail_rate_alarmed": 0.148,
+            "fail_rate_not_alarmed": 0.06,
+            "fails_alarmed": "20/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        }
+      },
+      "long_term": {
+        "cusum_signals": 125,
+        "cusum_signal_dates_first10": [
+          "2008-07-19 13:17:00",
+          "2008-07-21 11:53:00",
+          "2008-07-25 15:23:00",
+          "2008-07-27 22:28:00",
+          "2008-07-29 08:23:00",
+          "2008-07-29 11:47:00",
+          "2008-07-29 15:49:00",
+          "2008-07-29 23:14:00",
+          "2008-07-30 06:30:00",
+          "2008-07-31 17:07:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.117,
+          "alarm_rate_test_passes": 0.004,
+          "train": {
+            "fail_rate_alarmed": 0.168,
+            "fail_rate_not_alarmed": 0.057,
+            "fails_alarmed": "24/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.191,
+          "alarm_rate_test_passes": 0.009,
+          "train": {
+            "fail_rate_alarmed": 0.145,
+            "fail_rate_not_alarmed": 0.052,
+            "fails_alarmed": "33/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.317,
+          "alarm_rate_test_passes": 0.009,
+          "train": {
+            "fail_rate_alarmed": 0.134,
+            "fail_rate_not_alarmed": 0.039,
+            "fails_alarmed": "50/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.103,
+          "alarm_rate_test_passes": 0.004,
+          "train": {
+            "fail_rate_alarmed": 0.146,
+            "fail_rate_not_alarmed": 0.062,
+            "fails_alarmed": "18/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        }
+      }
+    },
+    "s033": {
+      "center": 8.8119,
+      "sigma_short_term_MRbar": 0.3076,
+      "sigma_long_term_SD": 0.3551,
+      "long_to_short_ratio": 1.15,
+      "phase1_points": 991,
+      "short_term": {
+        "cusum_signals": 62,
+        "cusum_signal_dates_first10": [
+          "2008-07-19 20:24:00",
+          "2008-07-27 20:24:00",
+          "2008-07-28 08:36:00",
+          "2008-07-29 05:16:00",
+          "2008-07-29 08:23:00",
+          "2008-07-29 15:49:00",
+          "2008-07-29 18:08:00",
+          "2008-07-29 23:14:00",
+          "2008-07-31 15:36:00",
+          "2008-08-03 22:52:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.048,
+          "alarm_rate_test_passes": 0.036,
+          "train": {
+            "fail_rate_alarmed": 0.109,
+            "fail_rate_not_alarmed": 0.069,
+            "fails_alarmed": "6/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.057,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.154,
+          "alarm_rate_test_passes": 0.099,
+          "train": {
+            "fail_rate_alarmed": 0.065,
+            "fail_rate_not_alarmed": 0.072,
+            "fails_alarmed": "11/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.043,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "2/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.212,
+          "alarm_rate_test_passes": 0.103,
+          "train": {
+            "fail_rate_alarmed": 0.085,
+            "fail_rate_not_alarmed": 0.067,
+            "fails_alarmed": "20/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.08,
+            "fail_rate_not_alarmed": 0.052,
+            "fails_alarmed": "4/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.039,
+          "alarm_rate_test_passes": 0.031,
+          "train": {
+            "fail_rate_alarmed": 0.149,
+            "fail_rate_not_alarmed": 0.068,
+            "fails_alarmed": "7/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.067,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "1/26"
+          }
+        }
+      },
+      "long_term": {
+        "cusum_signals": 45,
+        "cusum_signal_dates_first10": [
+          "2008-07-27 20:24:00",
+          "2008-07-28 08:36:00",
+          "2008-07-29 05:16:00",
+          "2008-07-29 08:23:00",
+          "2008-07-29 15:49:00",
+          "2008-07-29 18:08:00",
+          "2008-07-30 07:08:00",
+          "2008-07-31 15:36:00",
+          "2008-08-03 22:52:00",
+          "2008-08-05 02:15:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.026,
+          "alarm_rate_test_passes": 0.025,
+          "train": {
+            "fail_rate_alarmed": 0.133,
+            "fail_rate_not_alarmed": 0.069,
+            "fails_alarmed": "4/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.057,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.117,
+          "alarm_rate_test_passes": 0.072,
+          "train": {
+            "fail_rate_alarmed": 0.056,
+            "fail_rate_not_alarmed": 0.073,
+            "fails_alarmed": "7/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.059,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "2/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.168,
+          "alarm_rate_test_passes": 0.076,
+          "train": {
+            "fail_rate_alarmed": 0.095,
+            "fail_rate_not_alarmed": 0.066,
+            "fails_alarmed": "18/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.056,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "2/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.03,
+          "alarm_rate_test_passes": 0.02,
+          "train": {
+            "fail_rate_alarmed": 0.114,
+            "fail_rate_not_alarmed": 0.07,
+            "fails_alarmed": "4/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.1,
+            "fail_rate_not_alarmed": 0.054,
+            "fails_alarmed": "1/26"
+          }
+        }
+      }
+    },
+    "s129": {
+      "center": -0.5342,
+      "sigma_short_term_MRbar": 0.4091,
+      "sigma_long_term_SD": 1.2471,
+      "long_to_short_ratio": 3.05,
+      "phase1_points": 1012,
+      "short_term": {
+        "cusum_signals": 365,
+        "cusum_signal_dates_first10": [
+          "2008-07-19 19:45:00",
+          "2008-07-19 21:35:00",
+          "2008-07-27 23:14:00",
+          "2008-07-30 07:08:00",
+          "2008-08-01 02:02:00",
+          "2008-08-01 15:10:00",
+          "2008-08-03 15:27:00",
+          "2008-08-03 20:23:00",
+          "2008-08-04 19:58:00",
+          "2008-08-05 01:12:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.254,
+          "alarm_rate_test_passes": 0.326,
+          "train": {
+            "fail_rate_alarmed": 0.026,
+            "fail_rate_not_alarmed": 0.086,
+            "fails_alarmed": "7/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.082,
+            "fail_rate_not_alarmed": 0.042,
+            "fails_alarmed": "13/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.73,
+          "alarm_rate_test_passes": 0.638,
+          "train": {
+            "fail_rate_alarmed": 0.072,
+            "fail_rate_not_alarmed": 0.068,
+            "fails_alarmed": "58/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.072,
+            "fail_rate_not_alarmed": 0.024,
+            "fails_alarmed": "22/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.681,
+          "alarm_rate_test_passes": 0.53,
+          "train": {
+            "fail_rate_alarmed": 0.078,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "59/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.075,
+            "fail_rate_not_alarmed": 0.032,
+            "fails_alarmed": "19/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.243,
+          "alarm_rate_test_passes": 0.231,
+          "train": {
+            "fail_rate_alarmed": 0.031,
+            "fail_rate_not_alarmed": 0.083,
+            "fails_alarmed": "8/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.064,
+            "fail_rate_not_alarmed": 0.053,
+            "fails_alarmed": "7/26"
+          }
+        }
+      },
+      "long_term": {
+        "cusum_signals": 72,
+        "cusum_signal_dates_first10": [
+          "2008-08-16 08:41:00",
+          "2008-08-17 00:52:00",
+          "2008-08-19 11:28:00",
+          "2008-08-19 18:30:00",
+          "2008-08-21 15:06:00",
+          "2008-09-02 06:03:00",
+          "2008-09-08 19:33:00",
+          "2008-09-19 20:07:00",
+          "2008-09-19 21:14:00",
+          "2008-09-20 03:58:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.0,
+          "alarm_rate_test_passes": 0.0,
+          "train": {
+            "fail_rate_alarmed": null,
+            "fail_rate_not_alarmed": 0.071,
+            "fails_alarmed": "0/78"
+          },
+          "test": {
+            "fail_rate_alarmed": null,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.568,
+          "alarm_rate_test_passes": 0.4,
+          "train": {
+            "fail_rate_alarmed": 0.071,
+            "fail_rate_not_alarmed": 0.072,
+            "fails_alarmed": "44/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.058,
+            "fail_rate_not_alarmed": 0.053,
+            "fails_alarmed": "11/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.177,
+          "alarm_rate_test_passes": 0.288,
+          "train": {
+            "fail_rate_alarmed": 0.027,
+            "fail_rate_not_alarmed": 0.08,
+            "fails_alarmed": "5/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.045,
+            "fail_rate_not_alarmed": 0.059,
+            "fails_alarmed": "6/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.047,
+          "alarm_rate_test_passes": 0.049,
+          "train": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.074,
+            "fails_alarmed": "0/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.083,
+            "fail_rate_not_alarmed": 0.054,
+            "fails_alarmed": "2/26"
+          }
+        }
+      }
+    },
+    "s460": {
+      "center": 28.1978,
+      "sigma_short_term_MRbar": 10.6067,
+      "sigma_long_term_SD": 11.5683,
+      "long_to_short_ratio": 1.09,
+      "phase1_points": 989,
+      "short_term": {
+        "cusum_signals": 40,
+        "cusum_signal_dates_first10": [
+          "2008-08-05 08:50:00",
+          "2008-08-10 22:26:00",
+          "2008-08-13 02:48:00",
+          "2008-08-15 19:19:00",
+          "2008-08-16 08:41:00",
+          "2008-08-17 03:17:00",
+          "2008-08-18 00:02:00",
+          "2008-08-18 04:12:00",
+          "2008-08-18 05:25:00",
+          "2008-08-18 12:06:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.035,
+          "alarm_rate_test_passes": 0.004,
+          "train": {
+            "fail_rate_alarmed": 0.122,
+            "fail_rate_not_alarmed": 0.069,
+            "fails_alarmed": "5/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.333,
+            "fail_rate_not_alarmed": 0.053,
+            "fails_alarmed": "1/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.121,
+          "alarm_rate_test_passes": 0.043,
+          "train": {
+            "fail_rate_alarmed": 0.082,
+            "fail_rate_not_alarmed": 0.07,
+            "fails_alarmed": "11/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.05,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "1/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.113,
+          "alarm_rate_test_passes": 0.004,
+          "train": {
+            "fail_rate_alarmed": 0.073,
+            "fail_rate_not_alarmed": 0.071,
+            "fails_alarmed": "9/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.034,
+          "alarm_rate_test_passes": 0.007,
+          "train": {
+            "fail_rate_alarmed": 0.054,
+            "fail_rate_not_alarmed": 0.072,
+            "fails_alarmed": "2/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        }
+      },
+      "long_term": {
+        "cusum_signals": 34,
+        "cusum_signal_dates_first10": [
+          "2008-08-05 14:17:00",
+          "2008-08-10 22:26:00",
+          "2008-08-13 02:48:00",
+          "2008-08-16 07:33:00",
+          "2008-08-16 15:16:00",
+          "2008-08-17 14:21:00",
+          "2008-08-18 04:01:00",
+          "2008-08-18 05:03:00",
+          "2008-08-18 10:13:00",
+          "2008-08-18 15:30:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.028,
+          "alarm_rate_test_passes": 0.002,
+          "train": {
+            "fail_rate_alarmed": 0.152,
+            "fail_rate_not_alarmed": 0.069,
+            "fails_alarmed": "5/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.5,
+            "fail_rate_not_alarmed": 0.053,
+            "fails_alarmed": "1/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.098,
+          "alarm_rate_test_passes": 0.031,
+          "train": {
+            "fail_rate_alarmed": 0.091,
+            "fail_rate_not_alarmed": 0.069,
+            "fails_alarmed": "10/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.067,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "1/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.096,
+          "alarm_rate_test_passes": 0.002,
+          "train": {
+            "fail_rate_alarmed": 0.084,
+            "fail_rate_not_alarmed": 0.07,
+            "fails_alarmed": "9/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.03,
+          "alarm_rate_test_passes": 0.002,
+          "train": {
+            "fail_rate_alarmed": 0.061,
+            "fail_rate_not_alarmed": 0.071,
+            "fails_alarmed": "2/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        }
+      }
+    },
+    "s031": {
+      "center": 3.7668,
+      "sigma_short_term_MRbar": 0.4306,
+      "sigma_long_term_SD": 0.5711,
+      "long_to_short_ratio": 1.33,
+      "phase1_points": 1017,
+      "short_term": {
+        "cusum_signals": 72,
+        "cusum_signal_dates_first10": [
+          "2008-07-27 11:10:00",
+          "2008-07-29 04:08:00",
+          "2008-08-01 02:02:00",
+          "2008-08-05 02:45:00",
+          "2008-08-06 00:04:00",
+          "2008-08-06 19:13:00",
+          "2008-08-16 13:51:00",
+          "2008-08-17 15:25:00",
+          "2008-08-18 07:11:00",
+          "2008-08-18 14:04:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.0,
+          "alarm_rate_test_passes": 0.011,
+          "train": {
+            "fail_rate_alarmed": null,
+            "fail_rate_not_alarmed": 0.071,
+            "fails_alarmed": "0/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.167,
+            "fail_rate_not_alarmed": 0.054,
+            "fails_alarmed": "1/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.457,
+          "alarm_rate_test_passes": 0.699,
+          "train": {
+            "fail_rate_alarmed": 0.077,
+            "fail_rate_not_alarmed": 0.066,
+            "fails_alarmed": "39/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.069,
+            "fail_rate_not_alarmed": 0.022,
+            "fails_alarmed": "23/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.083,
+          "alarm_rate_test_passes": 0.058,
+          "train": {
+            "fail_rate_alarmed": 0.023,
+            "fail_rate_not_alarmed": 0.075,
+            "fails_alarmed": "2/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.037,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "1/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.043,
+          "alarm_rate_test_passes": 0.058,
+          "train": {
+            "fail_rate_alarmed": 0.022,
+            "fail_rate_not_alarmed": 0.073,
+            "fails_alarmed": "1/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.037,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "1/26"
+          }
+        }
+      },
+      "long_term": {
+        "cusum_signals": 25,
+        "cusum_signal_dates_first10": [
+          "2008-08-01 11:28:00",
+          "2008-08-05 03:17:00",
+          "2008-08-06 19:24:00",
+          "2008-08-18 15:33:00",
+          "2008-08-20 18:35:00",
+          "2008-08-21 19:12:00",
+          "2008-08-28 17:21:00",
+          "2008-08-29 08:45:00",
+          "2008-09-01 05:32:00",
+          "2008-09-02 01:50:00"
+        ],
+        "rule1_3sigma": {
+          "alarm_rate_train_passes": 0.0,
+          "alarm_rate_test_passes": 0.0,
+          "train": {
+            "fail_rate_alarmed": null,
+            "fail_rate_not_alarmed": 0.071,
+            "fails_alarmed": "0/78"
+          },
+          "test": {
+            "fail_rate_alarmed": null,
+            "fail_rate_not_alarmed": 0.055,
+            "fails_alarmed": "0/26"
+          }
+        },
+        "western_electric_any": {
+          "alarm_rate_train_passes": 0.338,
+          "alarm_rate_test_passes": 0.661,
+          "train": {
+            "fail_rate_alarmed": 0.08,
+            "fail_rate_not_alarmed": 0.066,
+            "fails_alarmed": "30/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.07,
+            "fail_rate_not_alarmed": 0.026,
+            "fails_alarmed": "22/26"
+          }
+        },
+        "ewma": {
+          "alarm_rate_train_passes": 0.023,
+          "alarm_rate_test_passes": 0.009,
+          "train": {
+            "fail_rate_alarmed": 0.042,
+            "fail_rate_not_alarmed": 0.072,
+            "fails_alarmed": "1/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.2,
+            "fail_rate_not_alarmed": 0.054,
+            "fails_alarmed": "1/26"
+          }
+        },
+        "cusum_signal": {
+          "alarm_rate_train_passes": 0.016,
+          "alarm_rate_test_passes": 0.02,
+          "train": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.072,
+            "fails_alarmed": "0/78"
+          },
+          "test": {
+            "fail_rate_alarmed": 0.0,
+            "fail_rate_not_alarmed": 0.056,
+            "fails_alarmed": "0/26"
+          }
+        }
+      }
+    }
+  }
+}

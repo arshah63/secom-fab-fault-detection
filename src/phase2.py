@@ -169,7 +169,7 @@ def exp_tune(X, y, pw, trials):
     return studies
 
 
-def exp_null(X, y, pw, trials, seeds=(0, 1, 2)):
+def exp_null(X, y, pw, trials, seeds=(0, 1, 2), groups=None):
     """Same LightGBM search, but on labels shuffled at random (no real signal).
 
     The best score such a search reaches is what tuning can 'find' in pure noise. If the real
@@ -178,7 +178,14 @@ def exp_null(X, y, pw, trials, seeds=(0, 1, 2)):
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     best = []
     for seed in seeds:
-        y_null = pd.Series(np.random.default_rng(seed).permutation(y.values), index=y.index)
+        rng = np.random.default_rng(seed)
+        if groups is None:   # shuffle across the whole period (also destroys the fail-rate trend over time)
+            y_null = pd.Series(rng.permutation(y.values), index=y.index)
+        else:                # shuffle only within each group (e.g. week): keeps the fail-rate trend
+            y_null = y.copy()
+            for g in pd.unique(groups):
+                m = np.asarray(groups == g)
+                y_null.iloc[np.where(m)[0]] = rng.permutation(y.values[m])
 
         def obj(trial):
             params = dict(
@@ -195,7 +202,8 @@ def exp_null(X, y, pw, trials, seeds=(0, 1, 2)):
         st = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=SEED))
         st.optimize(obj, n_trials=trials)
         best.append(round(st.best_value, 4))
-        print(f"  shuffled labels (seed {seed}): best CV ROC-AUC {st.best_value:.3f}")
+        kind = "shuffled labels" if groups is None else "labels shuffled within week"
+        print(f"  {kind} (seed {seed}): best CV ROC-AUC {st.best_value:.3f}")
     return {"best_cv_roc_auc_on_shuffled_labels": best, "n_trials_each": trials}
 
 
