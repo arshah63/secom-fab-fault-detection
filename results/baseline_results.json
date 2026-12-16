@@ -1,0 +1,101 @@
+{
+  "n_runs": 1567,
+  "n_sensors": 590,
+  "fail_rate_overall": 0.0664,
+  "train": {
+    "n": 1096,
+    "fails": 78,
+    "from": "2008-07-19 11:55:00",
+    "to": "2008-09-26 02:26:00"
+  },
+  "test": {
+    "n": 471,
+    "fails": 26,
+    "from": "2008-09-26 03:12:00",
+    "to": "2008-10-17 06:07:00"
+  },
+  "pr_auc_no_skill_test": 0.0552,
+  "models": {
+    "L1 logistic": {
+      "sensors_after_cleaning": 271,
+      "train_oof": {
+        "roc_auc": 0.6557,
+        "pr_auc": 0.1208,
+        "threshold": 0.2468,
+        "fail_recall": 0.7051,
+        "false_alarm_rate": 0.4391,
+        "precision": 0.1096,
+        "tp": 55,
+        "fp": 447,
+        "fn": 23,
+        "tn": 571
+      },
+      "test_time_split": {
+        "roc_auc": 0.586,
+        "pr_auc": 0.0772,
+        "threshold": 0.2468,
+        "fail_recall": 0.2308,
+        "false_alarm_rate": 0.1888,
+        "precision": 0.0667,
+        "tp": 6,
+        "fp": 84,
+        "fn": 20,
+        "tn": 361
+      }
+    },
+    "Random forest": {
+      "sensors_after_cleaning": 271,
+      "train_oof": {
+        "roc_auc": 0.7673,
+        "pr_auc": 0.1785,
+        "threshold": 0.1128,
+        "fail_recall": 0.7051,
+        "false_alarm_rate": 0.2701,
+        "precision": 0.1667,
+        "tp": 55,
+        "fp": 275,
+        "fn": 23,
+        "tn": 743
+      },
+      "test_time_split": {
+        "roc_auc": 0.5511,
+        "pr_auc": 0.0658,
+        "threshold": 0.1128,
+        "fail_recall": 0.0,
+        "false_alarm_rate": 0.0472,
+        "precision": 0.0,
+        "tp": 0,
+        "fp": 21,
+        "fn": 26,
+        "tn": 424
+      }
+    },
+    "LightGBM": {
+      "sensors_after_cleaning": 271,
+      "train_oof": {
+        "roc_auc": 0.7205,
+        "pr_auc": 0.1609,
+        "threshold": 0.0031,
+        "fail_recall": 0.7051,
+        "false_alarm_rate": 0.39,
+        "precision": 0.1217,
+        "tp": 55,
+        "fp": 397,
+        "fn": 23,
+        "tn": 621
+      },
+      "test_time_split": {
+        "roc_auc": 0.6088,
+        "pr_auc": 0.0782,
+        "threshold": 0.0031,
+        "fail_recall": 0.4615,
+        "false_alarm_rate": 0.3034,
+        "precision": 0.0816,
+        "tp": 12,
+        "fp": 135,
+        "fn": 14,
+        "tn": 310
+      }
+    }
+  }
+}
