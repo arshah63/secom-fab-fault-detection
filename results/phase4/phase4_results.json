@@ -1,0 +1,288 @@
+{
+  "cost_model": "flagged run = 1 inspection; escaped fail = R inspections",
+  "test_runs": 471,
+  "test_fails": 26,
+  "breakeven_R_inspect_all_vs_none": 18.1,
+  "pca_monitor_flags_on_test": 80,
+  "table": [
+    {
+      "R": 1,
+      "inspect_nothing": 26.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "nothing",
+      "model_train_threshold": 26.0,
+      "model_flagged": 0,
+      "model_fails_caught": 0,
+      "model_oracle_threshold": 26.0,
+      "model_rolling_rank": 26.0,
+      "rank_q": 0.0,
+      "rank_flagged": 0,
+      "rank_fails_caught": 0,
+      "pca_monitor": 101.0,
+      "model_train_threshold_savings_per_100": 0.0,
+      "model_oracle_threshold_savings_per_100": 0.0,
+      "model_rolling_rank_savings_per_100": 0.0,
+      "pca_monitor_savings_per_100": -15.92,
+      "model_savings_ci": [
+        0.0,
+        0.0
+      ],
+      "rank_savings_ci": [
+        0.0,
+        0.0
+      ],
+      "pca_savings_ci": [
+        -19.32,
+        -12.74
+      ]
+    },
+    {
+      "R": 2,
+      "inspect_nothing": 52.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "nothing",
+      "model_train_threshold": 52.0,
+      "model_flagged": 0,
+      "model_fails_caught": 0,
+      "model_oracle_threshold": 52.0,
+      "model_rolling_rank": 52.0,
+      "rank_q": 0.0,
+      "rank_flagged": 0,
+      "rank_fails_caught": 0,
+      "pca_monitor": 122.0,
+      "model_train_threshold_savings_per_100": 0.0,
+      "model_oracle_threshold_savings_per_100": 0.0,
+      "model_rolling_rank_savings_per_100": 0.0,
+      "pca_monitor_savings_per_100": -14.86,
+      "model_savings_ci": [
+        0.0,
+        0.0
+      ],
+      "rank_savings_ci": [
+        0.0,
+        0.0
+      ],
+      "pca_savings_ci": [
+        -18.47,
+        -11.46
+      ]
+    },
+    {
+      "R": 5,
+      "inspect_nothing": 130.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "nothing",
+      "model_train_threshold": 130.0,
+      "model_flagged": 0,
+      "model_fails_caught": 0,
+      "model_oracle_threshold": 130.0,
+      "model_rolling_rank": 139.0,
+      "rank_q": 0.02,
+      "rank_flagged": 14,
+      "rank_fails_caught": 1,
+      "pca_monitor": 185.0,
+      "model_train_threshold_savings_per_100": 0.0,
+      "model_oracle_threshold_savings_per_100": 0.0,
+      "model_rolling_rank_savings_per_100": -1.91,
+      "pca_monitor_savings_per_100": -11.68,
+      "model_savings_ci": [
+        0.0,
+        0.0
+      ],
+      "rank_savings_ci": [
+        -4.03,
+        0.64
+      ],
+      "pca_savings_ci": [
+        -16.56,
+        -6.37
+      ]
+    },
+    {
+      "R": 10,
+      "inspect_nothing": 260.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "nothing",
+      "model_train_threshold": 261.0,
+      "model_flagged": 21,
+      "model_fails_caught": 2,
+      "model_oracle_threshold": 256.0,
+      "model_rolling_rank": 264.0,
+      "rank_q": 0.02,
+      "rank_flagged": 14,
+      "rank_fails_caught": 1,
+      "pca_monitor": 290.0,
+      "model_train_threshold_savings_per_100": -0.21,
+      "model_oracle_threshold_savings_per_100": 0.85,
+      "model_rolling_rank_savings_per_100": -0.85,
+      "pca_monitor_savings_per_100": -6.37,
+      "model_savings_ci": [
+        -5.1,
+        6.58
+      ],
+      "rank_savings_ci": [
+        -3.82,
+        4.03
+      ],
+      "pca_savings_ci": [
+        -14.44,
+        3.61
+      ]
+    },
+    {
+      "R": 15,
+      "inspect_nothing": 390.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "nothing",
+      "model_train_threshold": 396.0,
+      "model_flagged": 36,
+      "model_fails_caught": 2,
+      "model_oracle_threshold": 320.0,
+      "model_rolling_rank": 395.0,
+      "rank_q": 0.3,
+      "rank_flagged": 125,
+      "rank_fails_caught": 8,
+      "pca_monitor": 395.0,
+      "model_train_threshold_savings_per_100": -1.27,
+      "model_oracle_threshold_savings_per_100": 14.86,
+      "model_rolling_rank_savings_per_100": -1.06,
+      "pca_monitor_savings_per_100": -1.06,
+      "model_savings_ci": [
+        -14.44,
+        8.07
+      ],
+      "rank_savings_ci": [
+        -18.05,
+        14.65
+      ],
+      "pca_savings_ci": [
+        -15.07,
+        12.1
+      ]
+    },
+    {
+      "R": 20,
+      "inspect_nothing": 520.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "everything",
+      "model_train_threshold": 516.0,
+      "model_flagged": 36,
+      "model_fails_caught": 2,
+      "model_oracle_threshold": 370.0,
+      "model_rolling_rank": 485.0,
+      "rank_q": 0.3,
+      "rank_flagged": 125,
+      "rank_fails_caught": 8,
+      "pca_monitor": 500.0,
+      "model_train_threshold_savings_per_100": -9.55,
+      "model_oracle_threshold_savings_per_100": 21.44,
+      "model_rolling_rank_savings_per_100": -2.97,
+      "pca_monitor_savings_per_100": -6.16,
+      "model_savings_ci": [
+        -50.54,
+        6.79
+      ],
+      "rank_savings_ci": [
+        -38.85,
+        16.78
+      ],
+      "pca_savings_ci": [
+        -44.59,
+        13.8
+      ]
+    },
+    {
+      "R": 30,
+      "inspect_nothing": 780.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "everything",
+      "model_train_threshold": 756.0,
+      "model_flagged": 36,
+      "model_fails_caught": 2,
+      "model_oracle_threshold": 409.0,
+      "model_rolling_rank": 613.0,
+      "rank_q": 0.4,
+      "rank_flagged": 163,
+      "rank_fails_caught": 11,
+      "pca_monitor": 710.0,
+      "model_train_threshold_savings_per_100": -60.51,
+      "model_oracle_threshold_savings_per_100": 13.16,
+      "model_rolling_rank_savings_per_100": -30.15,
+      "pca_monitor_savings_per_100": -50.74,
+      "model_savings_ci": [
+        -122.72,
+        -7.86
+      ],
+      "rank_savings_ci": [
+        -79.42,
+        9.98
+      ],
+      "pca_savings_ci": [
+        -108.29,
+        1.49
+      ]
+    },
+    {
+      "R": 50,
+      "inspect_nothing": 1300.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "everything",
+      "model_train_threshold": 1169.0,
+      "model_flagged": 69,
+      "model_fails_caught": 4,
+      "model_oracle_threshold": 409.0,
+      "model_rolling_rank": 651.0,
+      "rank_q": 0.6,
+      "rank_flagged": 251,
+      "rank_fails_caught": 18,
+      "pca_monitor": 1130.0,
+      "model_train_threshold_savings_per_100": -148.2,
+      "model_oracle_threshold_savings_per_100": 13.16,
+      "model_rolling_rank_savings_per_100": -38.22,
+      "pca_monitor_savings_per_100": -139.92,
+      "model_savings_ci": [
+        -243.74,
+        -62.63
+      ],
+      "rank_savings_ci": [
+        -101.92,
+        12.95
+      ],
+      "pca_savings_ci": [
+        -235.67,
+        -51.35
+      ]
+    },
+    {
+      "R": 100,
+      "inspect_nothing": 2600.0,
+      "inspect_everything": 471.0,
+      "cheaper_trivial": "everything",
+      "model_train_threshold": 2269.0,
+      "model_flagged": 69,
+      "model_fails_caught": 4,
+      "model_oracle_threshold": 409.0,
+      "model_rolling_rank": 1051.0,
+      "rank_q": 0.6,
+      "rank_flagged": 251,
+      "rank_fails_caught": 18,
+      "pca_monitor": 2180.0,
+      "model_train_threshold_savings_per_100": -381.74,
+      "model_oracle_threshold_savings_per_100": 13.16,
+      "model_rolling_rank_savings_per_100": -123.14,
+      "pca_monitor_savings_per_100": -362.85,
+      "model_savings_ci": [
+        -572.82,
+        -211.25
+      ],
+      "rank_savings_ci": [
+        -250.54,
+        -18.9
+      ],
+      "pca_savings_ci": [
+        -554.15,
+        -189.36
+      ]
+    }
+  ]
+}

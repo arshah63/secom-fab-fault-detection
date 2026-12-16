@@ -5,3 +5,4 @@ lightgbm
 matplotlib
 optuna
 imbalanced-learn
+streamlit

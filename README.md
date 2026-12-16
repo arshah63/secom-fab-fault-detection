@@ -13,9 +13,9 @@ July–Oct 2008).
   than reality.
 
 ## Run it
-**Colab:** upload `SECOM_Fault_Detection_Phase1.ipynb` or `SECOM_Fault_Detection_Phase2.ipynb` to
+**Colab:** upload any `SECOM_Fault_Detection_Phase*.ipynb` notebook to
 colab.research.google.com, then Runtime > Run all. Each asks you to upload `secom.data` and `secom_labels.data`
-(Phases 2 and 3 clone this repo for their code; ~10 and ~7 min). Phase 3 and SPC share
+(Phases 2–4 clone this repo for their code; ~10, ~7 and ~1 min). Phase 3 and SPC share
 `SECOM_Fault_Detection_Phase3_SPC.ipynb`.
 
 **Terminal:**
@@ -28,7 +28,10 @@ python train_baselines.py --data ../data --out ../results            # Phase 1 (
 python phase2.py --data ../data --out ../results/phase2 --trials 40  # Phase 2 (~9 min)
 python phase3.py --data ../data --out ../results/phase3 --trials 40  # Phase 3 (~6 min; --trials 0 skips the null rerun)
 python spc.py    --data ../data --out ../results/spc                 # SPC charts (~10 s)
+python phase4.py --data ../data --out ../results/phase4              # cost-based decisions (~15 s)
+cd .. && streamlit run app.py                                        # interactive dashboard
 ```
+A 2-page summary of the whole project is in **[REPORT.md](REPORT.md)**.
 
 ## Phase 1 results (real data, Dec 2026)
 Train: 1,096 earliest runs (78 fails, Jul 19 – Sep 26 2008). Test: 471 latest runs (26 fails, Sep 26 – Oct 17).
@@ -103,16 +106,33 @@ Takeaway: classic SPC detects **when the process moved** (s129 step, early high-
 alarms do not tell good runs from bad ones here. Fails depend on combinations of sensors, which is why the
 multivariate and ML views are needed.
 
-## Roadmap (about 4–5 weeks)
+## Phase 4 results: does any policy pay for itself?
+Cost model: each flagged run = 1 inspection; each escaped fail = R inspections (R swept 1–100; SECOM has no cost data).
+Break-even between "inspect nothing" and "inspect everything" is R ≈ 18 (471 test runs / 26 fails).
+
+| Policy (test period) | Result vs the cheaper trivial policy |
+|---|---|
+| Model, score threshold chosen on training out-of-fold scores | Never better; loses 60 inspections per 100 runs at R = 30 (scores shifted down, too few runs flagged) |
+| Model, flag top q% of the last 200 runs (q chosen on training data) | About half the loss of a fixed threshold; still not better (95% CIs include or sit below 0) |
+| PCA T² / SPE monitor (label-free) | Never better |
+| Model with hindsight (oracle threshold, not deployable) | Up to ~21 inspections saved per 100 runs at R = 20: the ranking has a little value |
+
+Takeaway: on this data the cost-optimal decision is the simple rule (inspect nothing below R ≈ 18, everything above).
+Figure: `results/phase4/cost_curves.png`; table: `results/phase4/cost_table.csv`.
+
+**Dashboard (`app.py`):** pick a cost ratio and compare policies live; individuals/EWMA/CUSUM charts for any sensor
+with short- vs long-term sigma; drift tables and the PCA monitor.
+
+## Roadmap
 | Phase | Focus | Status |
 |---|---|---|
 | 1 | Time-ordered split, leakage-safe cleaning pipeline, 3 class-weighted baselines (L1 logistic, random forest, LightGBM), threshold chosen on train only | Done |
 | 2 | Tuning with time-series CV (Optuna), class weights vs SMOTE, feature selection (how few sensors are enough?), null check on shuffled labels, bootstrap CIs | Done |
 | 3 | SHAP top sensors and trends; drift (KS, PSI, adversarial); time-confound checks; walk-forward retraining; PCA + Hotelling T² / SPE; SPC (p-chart, individuals + Western Electric, EWMA, CUSUM) | Done |
-| 4 | Cost-based threshold (missed fail vs false alarm), Streamlit dashboard, 2-page write-up | To do |
+| 4 | Cost-based threshold (missed fail vs false alarm), rolling-rank policy, Streamlit dashboard, 2-page write-up | Done |
 
 ## Author and disclosure
-Ansh Shah (M.S. NanoEngineering, UC San Diego). The Phase 1–3 code was developed with help from
+Ansh Shah (M.S. NanoEngineering, UC San Diego). The Phase 1–4 code was developed with help from
 Claude (Anthropic) under my direction; I ran, reviewed and am extending it.
 
 ## Data and credits
